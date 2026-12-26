@@ -1,0 +1,50 @@
+name: build-ipa
+
+# Cloud build for people with NO Mac.
+#
+#   1. create a GitHub repo (Public), upload this whole folder, commit
+#   2. Actions tab -> "build-ipa" -> Run workflow
+#   3. wait ~6-10 min -> Artifacts -> Terminus-ipa -> download the .ipa
+#
+# Nothing to configure: no secrets, no certificates, no Apple account needed.
+# The output is UNSIGNED (sign it later with your Apple ID / a signing service).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version || true
+          xcrun --sdk iphoneos --show-sdk-version || true
+          ls /Applications | grep -i xcode || true
+
+      - name: Build exploit app (unsigned ipa)
+        run: |
+          chmod +x build_ipa.sh
+          ./build_ipa.sh || {
+            echo "::warning::first attempt failed, retrying once (transient runner/SDK issue)"
+            ./build_ipa.sh
+          }
+
+      - name: Build demo app (unsigned ipa)
+        continue-on-error: true
+        run: DEMO=1 ./build_ipa.sh
+
+      - name: Upload ipa
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Terminus-ipa
+          path: "*-unsigned.ipa"
+          if-no-files-found: error
+          retention-days: 30

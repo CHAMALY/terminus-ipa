@@ -1,0 +1,31 @@
+# Codemagic — second option for building without a Mac.
+# Free tier: ~500 build minutes / month on a real Mac mini, Xcode updates fast.
+# Use this when GitHub's macOS runner still ships an older Xcode than you need.
+#
+#   1. sign in at https://codemagic.io with GitHub (upload this repo there)
+#   2. add this repo as an application, pick "codemagic.yaml" as config
+#   3. Start build -> artifacts (*.ipa) are downloadable from the build page
+
+workflows:
+  terminus-ipa:
+    name: Terminus unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      vars:
+        CONFIG: Release
+    scripts:
+      - name: Toolchain
+        script: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+      - name: Build exploit ipa
+        script: |
+          chmod +x build_ipa.sh
+          ./build_ipa.sh
+      - name: Build demo ipa
+        script: |
+          DEMO=1 ./build_ipa.sh
+    artifacts:
+      - "*-unsigned.ipa"
