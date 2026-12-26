@@ -1,0 +1,71 @@
+{
+  "machine": "iPhone19,7",
+  "build": "24A446",
+  "schema": 1,
+  "status": "offsets-verified",
+  "runtime_validated": false,
+  "templates_validated": false,
+  "ane_interface": "com.apple.driver.AppleH16ANEInterface",
+  "addresses": {
+    "host_vm_info64_control_base": "0xfffffe000b740128",
+    "host_vm_info64_data_base": "0xfffffe000b841030",
+    "host_vm_info64_size": "0x1a0",
+    "image_size": "0x49e0000",
+    "static_kernel_base": "0xfffffe000700c000",
+    "text_exec_base": "0xfffffe000ab7c000",
+    "text_exec_probe_size": "0x100000",
+    "trace_ring_base": "0xfffffe000b9a5c68",
+    "trace_ring_counter": "0xfffffe000b9bdc68",
+    "scratch_base": "0xfffffe000b9e9000",
+    "scratch_size": "0x3000"
+  },
+  "evidence": {
+    "graphics_data_base": "0xfffffe000b9a1240",
+    "graphics_data_size": "0x1ca48",
+    "host_stats_signature": "0xfffffe000abf9388",
+    "host_stats_variant": "maddpt",
+    "trace_counter_offset": "0x1ca28",
+    "trace_ring_offset": "0x4a28",
+    "kernelcache_im4p_sha256": "ce84f1d4f833d8a92a08f82f24f1d89d990d6f380870f08b60627ef45f7f6b33",
+    "shared_kernelcache_with": "iPhone19,2 / 24A446",
+    "ipsW": "https://updates.cdn-apple.com/2026FallFCS/cf9d1687-ac6c-41b5-90b2-0a48cc854406/iPhone19,7_27.0.1_24A446_Restore.ipsw",
+    "kernelcache_entry": "kernelcache.release.v6x-pandia",
+    "derivation": "tools/target_profile.py on the decompressed fileset kernelcache; identical to the iPhone19,2 / 24A446 record",
+    "names": [
+      "graphics_data_base",
+      "graphics_data_size",
+      "host_stats_signature",
+      "host_stats_variant",
+      "trace_counter_offset",
+      "trace_ring_offset"
+    ]
+  },
+  "kernel_sha256": "dec73956a9a443c5bb2e4aa7d6310c4133720e7333a8c42280f8fd79f54b3e13",
+  "templates": [
+    {
+      "name": "read_template",
+      "sha256": "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+      "size": 65536
+    },
+    {
+      "name": "write_max_template",
+      "sha256": "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+      "size": 81920
+    },
+    {
+      "name": "write_exact6_template",
+      "sha256": "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+      "size": 81920
+    },
+    {
+      "name": "zero_template",
+      "sha256": "2b75edc7f48c90260ede274c2934d835d4e3f9b918fd11e82a9aca9c5af44d63",
+      "size": 65536
+    }
+  ],
+  "notes": [
+    "Apple ships one fileset kernelcache (im4p sha256 ce84f1d4...) for both iPhone19,2 and iPhone19,7 on 27.0.1 / 24A446; the two IPSW entries are byte-identical.",
+    "Model admission on iPhone19,7 is not yet confirmed on hardware; the record stays candidate-grade until a device run reports KWX layout and proof output.",
+    "The H16 ANE parser is shared, so the iPhone19,2 H18 carrier geometry (x26 planes 237/238, x24 93/94, x29 105/106) is expected to apply unchanged."
+  ]
+}

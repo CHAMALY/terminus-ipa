@@ -35,5 +35,10 @@ RCDemoTarget RCDemoCurrentTarget(NSString **machineOut, NSString **buildOut)
         [build isEqualToString:@"24A446"]) {
         return RCDemoTargetX1Phone24A446;
     }
+    if ([machine isEqualToString:@"iPhone19,7"] &&
+        [build isEqualToString:@"24A446"]) {
+        // Byte-identical fileset kernelcache to iPhone19,2 / 24A446.
+        return RCDemoTargetX1Phone24A446;
+    }
     return RCDemoTargetUnsupported;
 }

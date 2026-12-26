@@ -65,6 +65,7 @@ Terminus مرتبط بـ**exact device + exact build**. إلا ما كانش ا�
 | iPhone SE 2 `iPhone12,8` | 27.0.1 | `24A446` |
 | iPhone SE 2 `iPhone12,8` | 27.2.1 | `24B156` |
 | iPhone 18 Pro `iPhone19,2` | 27.0.1 | `24A446` |
+| iPhone 18 Pro Max `iPhone19,7` | 27.0.1 | `24A446` |
 | iPhone Duo `iPhone19,4` | 27.1 | `24A94425` |
 
 - **iOS 27.3+ مصلّحة** (plane ID > 3 كيترفض، وLZFSE leak مسدود) → ما غاديش تخدم
