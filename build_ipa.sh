@@ -69,7 +69,8 @@ build_with_arch() {
     -target "$TARGET" \
     -configuration "$CONFIG" \
     -sdk iphoneos \
-    -derivedDataPath "$OUT/dd" \
+    SYMROOT="$PWD/$OUT/dd/Build/Products" \
+    OBJROOT="$PWD/$OUT/dd/Build/Intermediates" \
     CODE_SIGNING_ALLOWED=NO \
     CODE_SIGNING_REQUIRED=NO \
     CODE_SIGN_IDENTITY="" \
