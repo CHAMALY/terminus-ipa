@@ -2,9 +2,9 @@ name: build-ipa
 
 # Cloud build for people with NO Mac.
 #
-#   1. create a GitHub repo (Public), upload this whole folder, commit
-#   2. Actions tab -> "build-ipa" -> Run workflow
-#   3. wait ~6-10 min -> Artifacts -> Terminus-ipa -> download the .ipa
+#   1. Actions tab -> "build-ipa" -> Run workflow
+#   2. wait ~6-10 min
+#   3. the .ipa lands in Releases (public download) and in Artifacts
 #
 # Nothing to configure: no secrets, no certificates, no Apple account needed.
 # The output is UNSIGNED (sign it later with your Apple ID / a signing service).
@@ -13,6 +13,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main, master]
+
+permissions:
+  contents: write
 
 jobs:
   ipa:
@@ -40,11 +43,33 @@ jobs:
         continue-on-error: true
         run: DEMO=1 ./build_ipa.sh
 
-      - name: Upload ipa
+      - name: Upload ipa artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Terminus-ipa
           path: "*-unsigned.ipa"
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
+
+      - name: Publish release (public download link)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          ls -la *.ipa || true
+          shopt -s nullglob
+          files=(*-unsigned.ipa)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "no ipa produced - nothing to release"
+            exit 0
+          fi
+          TAG="build-$(date -u +%Y%m%d-%H%M%S)"
+          NOTES="Unsigned IPA built from ${GITHUB_SHA:0:7} by GitHub Actions."
+          NOTES="$NOTES Sign it before installing (Sideloadly / AltStore / signing service)."
+          gh release create "$TAG" "${files[@]}" \
+            --title "Terminus unsigned IPA $TAG" \
+            --notes "$NOTES" \
+            --repo "$GITHUB_REPOSITORY"
+          echo "RELEASE_OK $TAG"
